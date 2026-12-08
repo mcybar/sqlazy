@@ -1,5 +1,6 @@
 .DS_Store
 .codex/
+.adal/
 exportedsql/
 nw_mysql_dump.zip
 

@@ -58,3 +58,12 @@ Record major technical and product decisions with enough context to understand w
 - Reasoning: Forced answers create silent failure modes that are worse than explicit clarification or abstention.
 - Consequences: The system must support clarification prompts, abstention behavior, and evaluation metrics that separate correctness from coverage.
 - Revisit when: Never as a principle; only refine policy thresholds and user experience.
+
+### Long-Running Agent Harness
+- Date: 2026-03-23
+- Status: accepted
+- Context: Non-trivial repository work may span multiple interrupted sessions, and relying on chat context alone makes resume quality fragile.
+- Decision: Adopt a repository-level harness built around `PLAN.md`, `AGENT_PROGRESS.md`, `task_manifest.yaml`, `scripts/agent_init.sh`, and `docs/agent-harness-playbook.md`.
+- Reasoning: Persistent run-state, machine-readable artifact tracking, standardized startup, and explicit completion gates improve resumability, reduce false completion claims, and make the process portable to other repositories.
+- Consequences: Non-trivial sessions should start with `bash scripts/agent_init.sh`; artifact status must stay synchronized across planning and run-state files; significant work should leave explicit validation evidence and an exact next step.
+- Revisit when: The repository replaces these artifacts with a better proven orchestration layer.
